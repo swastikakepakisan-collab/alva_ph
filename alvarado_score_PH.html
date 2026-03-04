@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Alvarado Score</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; }
+        .item { margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #eee; }
+        label { font-weight: bold; flex: 1; }
+        select { padding: 5px; width: 100px; }
+        button { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; margin-top: 15px; }
+        button:hover { background-color: #218838; }
+        #result { margin-top: 20px; padding: 15px; border-radius: 4px; text-align: center; font-weight: bold; display: none; }
+        .low { background-color: #d4edda; color: #155724; }
+        .mid { background-color: #fff3cd; color: #856404; }
+        .high { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Emergency Payangan Hospital - Alvarado Score (Appendicitis)</h2>
+    
+    <div class="item"><label>Migrasi Nyeri (1)</label> <select id="p1" class="score-input"><option value="0">Tidak</option><option value="1">Ya</option></select></div>
+    <div class="item"><label>Anoreksia (1)</label> <select id="p2" class="score-input"><option value="0">Tidak</option><option value="1">Ya</option></select></div>
+    <div class="item"><label>Mual/Muntah (1)</label> <select id="p3" class="score-input"><option value="0">Tidak</option><option value="1">Ya</option></select></div>
+    <div class="item"><label>Nyeri Tekan Kanan Bawah (2)</label> <select id="p4" class="score-input"><option value="0">Tidak</option><option value="2">Ya</option></select></div>
+    <div class="item"><label>Nyeri Lepas (1)</label> <select id="p5" class="score-input"><option value="0">Tidak</option><option value="1">Ya</option></select></div>
+    <div class="item"><label>Demam >37.3°C (1)</label> <select id="p6" class="score-input"><option value="0">Tidak</option><option value="1">Ya</option></select></div>
+    <div class="item"><label>Leukosit >10.000 (2)</label> <select id="p7" class="score-input"><option value="0">Tidak</option><option value="2">Ya</option></select></div>
+    <div class="item"><label>Shift to Left (1)</label> <select id="p8" class="score-input"><option value="0">Tidak</option><option value="1">Ya</option></select></div>
+
+    <button onclick="calculateScore()">Hitung Skor</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function calculateScore() {
+        let score = 0;
+        const inputs = document.querySelectorAll('.score-input');
+        inputs.forEach(input => {
+            score += parseInt(input.value);
+        });
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        
+        let interpretation = "";
+        let className = "";
+
+        if (score <= 4) {
+            interpretation = "Rendah (Small probability)";
+            className = "low";
+        } else if (score <= 6) {
+            interpretation = "Sedang (Possible/Compatible)";
+            className = "mid";
+        } else {
+            interpretation = "Tinggi (Probable/Likely)";
+            className = "high";
+        }
+
+        resultDiv.className = className;
+        resultDiv.innerHTML = `Total Skor: ${score}/10<br>Interpretasi: ${interpretation}`;
+    }
+</script>
+
+</body>
+</html>
